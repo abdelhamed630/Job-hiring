@@ -1,0 +1,96 @@
+{% extends 'base1.html' %}
+{% load widget_tweaks %}
+{% block content1 %}
+
+<!-- Page Header -->
+<div class="bradcam_area bradcam_bg_1">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="bradcam_text text-center py-5">
+                    <h2 class="text-white">Add New Job</h2>
+                    <p class="text-white-50">Fill out the form below to add a new job listing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Job Form -->
+<div class="job_form_area py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card shadow-sm p-5 rounded-3">
+
+                    <!-- بداية الفورم -->
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Section: Basic Info -->
+                        <h4 class="mb-4 text-primary"><i class="fa fa-info-circle me-2"></i> Basic Information</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_title" class="form-label">Job Title</label>
+                                {{ form.title|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_job_type" class="form-label">Job Type</label>
+                                {{ form.job_type|add_class:"form-control" }}
+                            </div>
+                            <div class="col-12">
+                                <label for="id_description" class="form-label">Description</label>
+                                {{ form.description|add_class:"form-control" }}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Section: Job Details -->
+                        <h4 class="mb-4 text-primary"><i class="fa fa-briefcase me-2"></i> Job Details</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="id_vacancy" class="form-label">Vacancy</label>
+                                {{ form.vacancy|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_salary" class="form-label">Salary</label>
+                                {{ form.salary|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_experience" class="form-label">Experience (Years)</label>
+                                {{ form.experience|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_catagrey" class="form-label">Category</label>
+                                {{ form.catagrey|add_class:"form-control" }}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Section: Media -->
+                        <h4 class="mb-4 text-primary"><i class="fa fa-image me-2"></i> Media</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_image" class="form-label">Job Image</label>
+                                {{ form.image|add_class:"form-control" }}
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="mt-5">
+                            <button type="submit" class="btn btn-success w-100 py-2">
+                                <i class="fa fa-plus-circle me-2"></i> Add Job
+                            </button>
+                        </div>
+                    </form>
+                    <!-- نهاية الفورم -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

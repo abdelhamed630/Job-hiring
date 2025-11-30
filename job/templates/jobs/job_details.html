@@ -1,0 +1,152 @@
+{% extends 'base1.html' %}
+{% block content1 %}
+{% load widget_tweaks %}
+
+<div class="bradcam_area bradcam_bg_1">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="bradcam_text">
+                    <h3>{{job.title}}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--/ bradcam_area -->
+
+<div class="job_details_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="job_details_header">
+                    <div class="single_jobs white-bg d-flex justify-content-between">
+                        <div class="jobs_left d-flex align-items-center">
+                            <div class="thumb">
+                                <img src="img/svg_icon/1.svg" alt="">
+                            </div>
+                            <div class="jobs_conetent">
+                                <a href="#"><h4>{{job.title}}</h4></a>
+                                <div class="links_locat d-flex align-items-center">
+                                    <div class="location">
+                                        <p> <i class="fa fa-map-marker"></i> California, USA</p>
+                                    </div>
+                                    <div class="location">
+                                        <p> <i class="fa fa-clock-o"></i>{{job.type}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="jobs_right">
+                            <div class="apply_now">
+                                <a class="heart_mark" href="#"> <i class="ti-heart"></i> </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="descript_wrap white-bg">
+                    <div class="single_wrap">
+                        <h4>{{job.description}}</h4>
+                    </div>
+                </div>
+
+                <!-- Apply Form -->
+                <div class="descript_wrap white-bg p-4 mt-4 rounded shadow-sm">
+                    <div class="single_wrap">
+                        <h4>Apply for the Job</h4>
+                        <form method="POST" enctype="multipart/form-data" class="row g-3">
+                            {% csrf_token %}
+
+                            <div class="col-md-6">
+                                <label for="id_name" class="form-label">Full Name</label>
+                                {{ form.name|add_class:"form-control" }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label">Email Address</label>
+                                {{ form.email|add_class:"form-control" }}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_website" class="form-label">Website (Optional)</label>
+                                {{ form.website|add_class:"form-control" }}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_cv" class="form-label">Resume / CV</label>
+                                {{ form.cv|add_class:"form-control" }}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_cover_letter" class="form-label">Cover Letter (Optional)</label>
+                                {{ form.cover_letter|add_class:"form-control" }}
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100 mt-3">Apply Now</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+                <div class="job_sumary">
+                    <div class="summery_header">
+                        <h3>Job Summery</h3>
+                    </div>
+                    <div class="job_content">
+                        <ul>
+                            <li>Published on: <span>{{job.published_at|date:'d M o'}}</span></li>
+                            <li>Vacancy: <span>{{job.vacancy}} Position</span></li>
+                            <li>Salary: <span>{{job.salary}}</span></li>
+                            <li>Location: <span>California, USA</span></li>
+                            <li>Job Nature: <span> {{job.job_type}}</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="share_wrap d-flex">
+                    <span>Share at:</span>
+                    <ul>
+                        <li><a href="#"> <i class="fa fa-facebook"></i></a> </li>
+                        <li><a href="#"> <i class="fa fa-google-plus"></i></a> </li>
+                        <li><a href="#"> <i class="fa fa-twitter"></i></a> </li>
+                        <li><a href="#"> <i class="fa fa-envelope"></i></a> </li>
+                    </ul>
+                </div>
+
+                <div class="job_location_wrap">
+                    <div class="job_lok_inner">
+                        <div id="map" style="height: 200px;"></div>
+                        <script>
+                            function initMap() {
+                                var grayStyles = [
+                                    {
+                                        featureType: "all",
+                                        stylers: [
+                                            { saturation: -90 },
+                                            { lightness: 50 }
+                                        ]
+                                    },
+                                    { elementType: 'labels.text.fill', stylers: [{color: '#ccdee9'}] }
+                                ];
+                                var map = new google.maps.Map(document.getElementById('map'), {
+                                    center: {lat: -31.197, lng: 150.744},
+                                    zoom: 9,
+                                    styles: grayStyles,
+                                    scrollwheel: false
+                                });
+                            }
+                        </script>
+                        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDpfS1oRGreGSBU5HHjMmQ3o5NLw7VdJ6I&callback=initMap"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

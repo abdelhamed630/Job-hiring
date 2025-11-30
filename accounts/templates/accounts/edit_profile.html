@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}  {% block content %}
+
+<div class="edit-profile-page">
+
+    <h2>Edit Your Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group profile-pic-group">
+            <label>Profile Picture</label>
+            {% if form.instance.profile_picture %}
+                <div class="profile-pic-preview">
+                    <img src="{{ form.instance.profile_picture.url }}" alt="Profile Picture">
+                </div>
+            {% endif %}
+            {{ form.profile_picture }}
+            {% for error in form.profile_picture.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-fields">
+            
+            <div class="form-group">
+                {{ user.first_name.label_tag }}
+                {{ user.first_name|add_class:'form-control' }}
+                {% for error in user.first_name.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ user.last_name.label_tag }}
+                {{ user.last_name|add_class:'form-control' }}
+                {% for error in user.last_name.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="form-group">
+                {{ user.email.label_tag }}
+                {{ user.email|add_class:'form-control' }}
+                {% for error in user.email.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="form-group">
+                {{ form.phone.label_tag }}
+                {{ form.phone|add_class:'form-control' }}
+                {% for error in form.phone_number.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.bio.label_tag }}
+                {{ form.bio|add_class:'form-control' }}
+                {% for error in form.bio.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.city.label_tag }}
+                {{ form.city|add_class:'form-control' }}
+                {% for error in form.city.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.birth_date.label_tag }}
+                {{ form.birth_date|add_class:'form-control' }}
+                {% for error in form.birth_date.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+            
+        </div>
+
+        <button type="submit" class="save-btn"><i class="fa fa-save"></i> Save Changes</button>
+
+    </form>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* The original CSS is kept here. 
+    NOTE: The 'direction: rtl' and 'text-align: right' have been REMOVED
+    to revert to the standard Left-to-Right (LTR) layout for English.
+*/
+.edit-profile-page {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.edit-profile-page h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2575fc;
+}
+
+form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group .form-control, 
+.form-group select,
+.form-group textarea,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="date"] {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    transition: border 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group .form-control:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2575fc;
+    outline: none;
+}
+
+.profile-pic-group {
+    align-items: center;
+    text-align: center;
+}
+
+.profile-pic-preview img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid #2575fc;
+}
+
+.save-btn {
+    display: inline-block;
+    background: #2575fc;
+    color: #fff;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.save-btn i {
+    margin-right: 8px; /* Reverted to LTR margin */
+    margin-left: 0;
+}
+
+.save-btn:hover {
+    background: #6a11cb;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Error message */
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Responsive */
+@media(max-width: 600px){
+    form {
+        padding: 20px;
+    }
+}
+</style>
+
+{% endblock %}

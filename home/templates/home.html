@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFinder - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #071024;
+            --bg-card: #0b1220;
+            --accent-cyan: #06b6d4;
+            --accent-violet: #6d28d9;
+        }
+        .bg-gradient-deep-block {
+            background: linear-gradient(180deg, var(--bg-deep) 0%, #0f1724 100%);
+        }
+        .feature-card-bg {
+            background-color: var(--bg-card);
+        }
+        .text-muted {
+            color: #93a3b8;
+        }
+        .content-font {
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-gradient {
+            background-image: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+            transition: all 0.3s;
+        }
+        .btn-gradient:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="content-font bg-gradient-deep-block text-gray-100 min-h-screen flex flex-col">
+    <!-- ===== HEADER ===== -->
+    <header class="flex justify-between items-center py-6 px-8 border-b border-gray-800/60 backdrop-blur-md sticky top-0 z-40">
+        <a href="{% url 'home' %}" class="text-2xl font-bold text-white">
+            Job<span class="text-accent-cyan">Finder</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="{% url 'home' %}" class="hover:text-accent-cyan transition">Home</a>
+            <a href="{% url 'job_list' %}" class="hover:text-accent-cyan transition">Jobs</a>
+            <a href="{% url 'contact' %}" class="hover:text-accent-cyan transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="hover:text-accent-cyan">Profile</a>
+                                                              <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="nav-link" style="background:none; border:none; padding:0; cursor:pointer;">
+        Logout
+    </button>
+</form>
+            {% else %}
+                <a href="{% url 'login' %}" class="hover:text-accent-cyan">Login</a>
+                <a href="{% url 'signup' %}" class="btn-gradient px-5 py-2 rounded-lg text-primary-dark font-bold shadow-md">Sign Up</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <main class="flex-grow">
+        <section class="text-center max-w-5xl mx-auto pt-20 pb-20 lg:pt-28 lg:pb-24 px-6">
+            <h1 class="text-6xl md:text-7xl font-extrabold leading-tight mb-8">
+                Your <span class="bg-clip-text text-transparent btn-gradient">Dream Job Awaits.</span>
+                Start Your Next Chapter.
+            </h1>
+            <p class="text-xl text-muted max-w-3xl mx-auto mb-16">
+                Connect with thousands of global opportunities, receive personalized recommendations, and manage your applications effortlessly.
+            </p>
+        </section>
+
+        <!-- ===== FEATURES ===== -->
+        <section class="max-w-7xl mx-auto mt-12 mb-20 px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Why Choose JobFinder?</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card-bg p-6 rounded-2xl border border-gray-700/30 shadow-xl hover:shadow-cyan-500/20 transition hover:scale-[1.02]">
+                    <div class="w-14 h-14 rounded-full bg-accent-cyan/20 flex items-center justify-center mb-4 text-accent-cyan">
+                        <i class="fa fa-globe text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Global Access</h3>
+                    <p class="text-muted">Explore jobs from hundreds of top-tier companies worldwide, including remote positions.</p>
+                </div>
+
+                <div class="feature-card-bg p-6 rounded-2xl border border-gray-700/30 shadow-xl hover:shadow-violet-500/20 transition hover:scale-[1.02]">
+                    <div class="w-14 h-14 rounded-full bg-accent-violet/20 flex items-center justify-center mb-4 text-accent-violet">
+                        <i class="fa fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Smart Matching</h3>
+                    <p class="text-muted">Our AI-powered engine connects your skills directly to roles you'll thrive in. No more searching.</p>
+                </div>
+
+                <div class="feature-card-bg p-6 rounded-2xl border border-gray-700/30 shadow-xl hover:shadow-cyan-500/20 transition hover:scale-[1.02]">
+                    <div class="w-14 h-14 rounded-full bg-accent-cyan/20 flex items-center justify-center mb-4 text-accent-cyan">
+                        <i class="fa fa-rocket text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Career Growth</h3>
+                    <p class="text-muted">Access resources and company insights to help you prepare and land your next big role.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA SECTION ===== -->
+        <section class="mt-20 pt-10 pb-20 border-t border-gray-700/50 text-center px-6">
+            <h2 class="text-4xl font-extrabold mb-4">Ready to Find Your Place?</h2>
+            <p class="text-lg text-muted mb-8">
+                Join thousands of professionals already finding success. Create your profile in seconds.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="{% url 'login' %}" class="bg-transparent border-2 border-accent-cyan text-accent-cyan font-bold px-8 py-3 rounded-xl text-lg transition hover:bg-accent-cyan/10">
+                    Login
+                </a>
+                <a href="{% url 'signup' %}" class="btn-gradient text-primary-dark font-bold px-8 py-3 rounded-xl text-lg shadow-lg hover:opacity-95">
+                    Sign Up Now
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-[#0b1220] text-gray-400 mt-auto">
+        <div class="border-t border-gray-800 py-8 text-center text-sm">
+            © <script>document.write(new Date().getFullYear());</script> JobFinder. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'js/vendor/jquery-1.12.4.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

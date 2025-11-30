@@ -1,0 +1,29 @@
+{% extends 'base1.html' %}
+
+{% block content1 %}
+<!-- Page Header -->
+<div class="bradcam_area bradcam_bg_1">
+    <div class="container">
+        <div class="row">
+            <!-- ممكن تضيف عنوان هنا -->
+        </div>
+    </div>
+</div>
+
+<!-- Login/Register Form Area -->
+<div class="job_form_area py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6"> <!-- صغرت العرض للـ login -->
+                <div class="card shadow-sm p-5 rounded-3">
+
+                    {% block content %}
+                    <!-- هنا هيظهر الفورم بتاع login أو register -->
+                    {% endblock content %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content1 %}
